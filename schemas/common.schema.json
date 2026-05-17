@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/common.schema.json",
+  "$defs": {
+    "identifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "isoTimestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "missionId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "taskId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "agentId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "messageId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evaluationId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "priority": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3"]
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["Low", "Medium", "High", "Critical"]
+    },
+    "taskStatus": {
+      "type": "string",
+      "enum": [
+        "Drafted",
+        "Scoped",
+        "Assigned",
+        "InProgress",
+        "Blocked",
+        "Submitted",
+        "UnderReview",
+        "Verified",
+        "Accepted",
+        "Merged",
+        "Rejected",
+        "Archived"
+      ]
+    },
+    "missionStatus": {
+      "type": "string",
+      "enum": ["Drafted", "Active", "Paused", "Completed", "Archived"]
+    },
+    "agentKind": {
+      "type": "string",
+      "enum": ["Hermes", "ClaudeCode", "Codex", "OpenClaw", "Pi", "OpenCode"]
+    },
+    "agentTrustLevel": {
+      "type": "string",
+      "enum": ["High", "Medium", "Low"]
+    },
+    "agentStatus": {
+      "type": "string",
+      "enum": ["Active", "Idle", "Offline", "Suspended"]
+    },
+    "writePolicy": {
+      "type": "string",
+      "enum": ["metadata-only", "branch-only", "controlled-merge", "sandbox-only"]
+    },
+    "messageType": {
+      "type": "string",
+      "enum": [
+        "MISSION_CREATED",
+        "TASK_PROPOSED",
+        "TASK_ASSIGNED",
+        "CONTEXT_REQUESTED",
+        "PLAN_SUBMITTED",
+        "PATCH_SUBMITTED",
+        "PATCH_REVIEWED",
+        "TEST_RESULT",
+        "RISK_FLAGGED",
+        "BLOCKER_RAISED",
+        "HANDOFF_COMPLETED",
+        "TASK_ACCEPTED",
+        "TASK_REJECTED",
+        "BUDGET_SPENT",
+        "HUMAN_APPROVAL_REQUIRED"
+      ]
+    },
+    "expectedResponseType": {
+      "type": "string",
+      "enum": ["Ack", "Plan", "Patch", "Review", "Decision", "Metrics", "Question"]
+    },
+    "evaluationVerdict": {
+      "type": "string",
+      "enum": ["Pass", "NeedsWork", "Fail"]
+    },
+    "artifactRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "uri"],
+      "properties": {
+        "kind": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string"
+        }
+      }
+    },
+    "budgetSnapshot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["currency", "allocatedCredits", "reservedCredits", "spentCredits", "remainingCredits"],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "const": "credits"
+        },
+        "allocatedCredits": {
+          "type": "number",
+          "minimum": 0
+        },
+        "reservedCredits": {
+          "type": "number",
+          "minimum": 0
+        },
+        "spentCredits": {
+          "type": "number",
+          "minimum": 0
+        },
+        "remainingCredits": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "agentCapability": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tooling": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "isPrimary": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "evaluationCriterionResult": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "passed", "weight", "score"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "weight": {
+          "type": "number",
+          "minimum": 0
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "evaluationFinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["severity", "summary"],
+      "properties": {
+        "severity": {
+          "type": "string",
+          "enum": ["Info", "Low", "Medium", "High", "Critical"]
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidenceRefs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "recommendation": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

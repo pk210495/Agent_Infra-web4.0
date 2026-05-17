@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/agent-registry.schema.json",
+  "title": "AgentRegistry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registryVersion", "generatedAt", "agents"],
+  "properties": {
+    "registryVersion": {
+      "type": "string",
+      "minLength": 1
+    },
+    "generatedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "agentId",
+          "displayName",
+          "kind",
+          "role",
+          "trustLevel",
+          "status",
+          "capabilities",
+          "permissions",
+          "writePolicy"
+        ],
+        "properties": {
+          "agentId": {
+            "$ref": "./common.schema.json#/$defs/agentId"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "$ref": "./common.schema.json#/$defs/agentKind"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "trustLevel": {
+            "$ref": "./common.schema.json#/$defs/agentTrustLevel"
+          },
+          "status": {
+            "$ref": "./common.schema.json#/$defs/agentStatus"
+          },
+          "modelProvider": {
+            "type": "string"
+          },
+          "modelName": {
+            "type": "string"
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "$ref": "./common.schema.json#/$defs/agentCapability"
+            }
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "writePolicy": {
+            "$ref": "./common.schema.json#/$defs/writePolicy"
+          },
+          "budgetProfile": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["creditLimit", "usageClass"],
+            "properties": {
+              "creditLimit": {
+                "type": "number",
+                "minimum": 0
+              },
+              "usageClass": {
+                "type": "string",
+                "minLength": 1
+              },
+              "creditRate": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "lastHeartbeatAt": {
+            "$ref": "./common.schema.json#/$defs/isoTimestamp"
+          },
+          "notes": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

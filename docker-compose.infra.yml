@@ -1,0 +1,33 @@
+# Control-plane and shared state live here. Keep this stack small and stable.
+name: agent-infra
+
+x-infra-common: &infra-common
+  restart: unless-stopped
+  init: true
+  stdin_open: false
+  tty: false
+  working_dir: /repo
+  command: ["sleep", "infinity"]
+  networks:
+    - infra-net
+
+services:
+  infra-shell:
+    <<: *infra-common
+    image: ${INFRA_IMAGE:-node:22-bookworm-slim}
+    container_name: agent-infra-shell
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /data
+      REPO_DIR: /repo
+      WORKSPACE_ROOT: /workspaces
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/repo:/repo
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/data:/data
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/logs:/logs
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces:/workspaces
+
+networks:
+  infra-net:
+    name: agent-infra-net
+    driver: bridge

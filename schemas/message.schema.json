@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/message.schema.json",
+  "title": "MessageEnvelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "messageId",
+    "missionId",
+    "senderAgentId",
+    "messageType",
+    "priority",
+    "expectedResponseType",
+    "timestamp",
+    "payload",
+    "artifacts",
+    "evidenceRefs",
+    "costEstimateCredits",
+    "securityScope"
+  ],
+  "properties": {
+    "messageId": {
+      "$ref": "./common.schema.json#/$defs/messageId"
+    },
+    "missionId": {
+      "$ref": "./common.schema.json#/$defs/missionId"
+    },
+    "taskId": {
+      "$ref": "./common.schema.json#/$defs/taskId"
+    },
+    "senderAgentId": {
+      "$ref": "./common.schema.json#/$defs/agentId"
+    },
+    "recipientAgentId": {
+      "$ref": "./common.schema.json#/$defs/agentId"
+    },
+    "messageType": {
+      "$ref": "./common.schema.json#/$defs/messageType"
+    },
+    "priority": {
+      "$ref": "./common.schema.json#/$defs/priority"
+    },
+    "expectedResponseType": {
+      "$ref": "./common.schema.json#/$defs/expectedResponseType"
+    },
+    "timestamp": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "summary": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": true
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "costEstimateCredits": {
+      "type": "number",
+      "minimum": 0
+    },
+    "securityScope": {
+      "type": "string",
+      "minLength": 1
+    },
+    "traceId": {
+      "type": "string"
+    },
+    "contextPackVersion": {
+      "type": "string"
+    }
+  }
+}

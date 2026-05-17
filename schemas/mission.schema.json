@@ -1,0 +1,92 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/mission.schema.json",
+  "title": "Mission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "missionId",
+    "title",
+    "objective",
+    "northStarMetric",
+    "status",
+    "owner",
+    "createdAt",
+    "updatedAt",
+    "constraints",
+    "successCriteria",
+    "nonGoals"
+  ],
+  "properties": {
+    "missionId": {
+      "$ref": "./common.schema.json#/$defs/missionId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "northStarMetric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "./common.schema.json#/$defs/missionStatus"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "createdAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "updatedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "constraints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "successCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "nonGoals": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "architectureVersion": {
+      "type": "string"
+    },
+    "taskGraphId": {
+      "type": "string"
+    },
+    "taskIds": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/taskId"
+      }
+    },
+    "budget": {
+      "$ref": "./common.schema.json#/$defs/budgetSnapshot"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

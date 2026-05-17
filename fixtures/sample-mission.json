@@ -1,0 +1,51 @@
+{
+  "missionId": "mission-agent-infra-foundation",
+  "title": "Build the foundation of the unified multi-agent engineering infrastructure",
+  "objective": "Create Phase 0 and Phase 1 scaffolding for a governed multi-agent operating environment with explicit contracts, service boundaries, adapters, and evaluation hooks.",
+  "northStarMetric": "Deliver a coherent in-repo scaffold that future agent adapters can extend without redesigning the core.",
+  "status": "Active",
+  "owner": "human-sponsor",
+  "createdAt": "2026-05-09T00:00:00.000Z",
+  "updatedAt": "2026-05-09T00:00:00.000Z",
+  "constraints": [
+    "No production secrets or credentials in code.",
+    "No UI-first implementation.",
+    "Control plane must stay separate from agent adapters.",
+    "Internal credits remain a scaffold, not a live economy."
+  ],
+  "successCriteria": [
+    "Canonical schemas exist for mission, task, message, evaluation, and agent registry.",
+    "Control-plane scaffolding exists for orchestrator, policy, context routing, evaluation, and budgeting.",
+    "Hermes, Claude Code, and Codex adapter stubs exist with consistent contracts.",
+    "A sample mission and task graph are present and coherent.",
+    "The README describes the current implementation accurately."
+  ],
+  "nonGoals": [
+    "No external deployment logic.",
+    "No production-grade secret management.",
+    "No live billing or token economy.",
+    "No browser UI or dashboard implementation in Phase 1."
+  ],
+  "architectureVersion": "phase-1-scaffold-v1",
+  "taskGraphId": "task-graph-agent-infra-foundation",
+  "taskIds": [
+    "task-contracts-schemas",
+    "task-control-plane-mvp",
+    "task-adapters-stubs",
+    "task-docs-fixtures"
+  ],
+  "budget": {
+    "currency": "credits",
+    "allocatedCredits": 1500,
+    "reservedCredits": 0,
+    "spentCredits": 380,
+    "remainingCredits": 1120
+  },
+  "tags": [
+    "phase-0",
+    "phase-1",
+    "foundation",
+    "multi-agent"
+  ],
+  "notes": "Recursive mission: the first product of the platform is the platform itself."
+}

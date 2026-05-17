@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/task.schema.json",
+  "title": "Task",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "taskId",
+    "missionId",
+    "title",
+    "goal",
+    "status",
+    "priority",
+    "riskLevel",
+    "dependsOn",
+    "acceptanceCriteria",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "taskId": {
+      "$ref": "./common.schema.json#/$defs/taskId"
+    },
+    "missionId": {
+      "$ref": "./common.schema.json#/$defs/missionId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "$ref": "./common.schema.json#/$defs/taskStatus"
+    },
+    "priority": {
+      "$ref": "./common.schema.json#/$defs/priority"
+    },
+    "riskLevel": {
+      "$ref": "./common.schema.json#/$defs/riskLevel"
+    },
+    "requestedAgentKind": {
+      "$ref": "./common.schema.json#/$defs/agentKind"
+    },
+    "assignedAgentId": {
+      "$ref": "./common.schema.json#/$defs/agentId"
+    },
+    "dependsOn": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/taskId"
+      }
+    },
+    "acceptanceCriteria": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "contextPackVersion": {
+      "type": "string"
+    },
+    "outputArtifacts": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "budget": {
+      "$ref": "./common.schema.json#/$defs/budgetSnapshot"
+    },
+    "createdAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "updatedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "startedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "submittedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "reviewedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "verifiedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "acceptedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "mergedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "rejectedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "archivedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "blockedReason": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "stateHistory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fromStatus", "toStatus", "actorAgentId", "occurredAt", "evidenceRefs"],
+        "properties": {
+          "fromStatus": {
+            "$ref": "./common.schema.json#/$defs/taskStatus"
+          },
+          "toStatus": {
+            "$ref": "./common.schema.json#/$defs/taskStatus"
+          },
+          "actorAgentId": {
+            "$ref": "./common.schema.json#/$defs/agentId"
+          },
+          "occurredAt": {
+            "$ref": "./common.schema.json#/$defs/isoTimestamp"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "evidenceRefs": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

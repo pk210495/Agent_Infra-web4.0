@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/evaluation.schema.json",
+  "title": "EvaluationRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "evaluationId",
+    "reviewerAgentId",
+    "evaluatedAt",
+    "verdict",
+    "score",
+    "criteria",
+    "findings",
+    "recommendation"
+  ],
+  "properties": {
+    "evaluationId": {
+      "$ref": "./common.schema.json#/$defs/evaluationId"
+    },
+    "missionId": {
+      "$ref": "./common.schema.json#/$defs/missionId"
+    },
+    "taskId": {
+      "$ref": "./common.schema.json#/$defs/taskId"
+    },
+    "artifactRefs": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/artifactRef"
+      }
+    },
+    "reviewerAgentId": {
+      "$ref": "./common.schema.json#/$defs/agentId"
+    },
+    "evaluatedAt": {
+      "$ref": "./common.schema.json#/$defs/isoTimestamp"
+    },
+    "verdict": {
+      "$ref": "./common.schema.json#/$defs/evaluationVerdict"
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "criteria": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/evaluationCriterionResult"
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "./common.schema.json#/$defs/evaluationFinding"
+      }
+    },
+    "recommendation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidenceRefs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "notes": {
+      "type": "string"
+    },
+    "benchmarkName": {
+      "type": "string"
+    }
+  }
+}

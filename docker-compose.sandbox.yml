@@ -1,0 +1,88 @@
+# Shared dependency-rich workspace containers for each agent.
+name: agent-sandbox
+
+x-sandbox-common: &sandbox-common
+  restart: unless-stopped
+  init: true
+  stdin_open: true
+  tty: true
+  working_dir: /workspace
+  command: ["sleep", "infinity"]
+  networks:
+    - sandbox-net
+
+services:
+  sandbox-hermes:
+    <<: *sandbox-common
+    build:
+      context: ./docker/sandbox
+      dockerfile: Dockerfile
+    image: ${SANDBOX_IMAGE:-agent-sandbox:latest}
+    container_name: sandbox-hermes
+    environment:
+      AGENT_ID: agent-hermes
+      AGENT_KIND: Hermes
+      WORKSPACE_DIR: /workspace
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces/hermes:/workspace
+
+  sandbox-claude-code:
+    <<: *sandbox-common
+    build:
+      context: ./docker/sandbox
+      dockerfile: Dockerfile
+    image: ${SANDBOX_IMAGE:-agent-sandbox:latest}
+    container_name: sandbox-claude-code
+    environment:
+      AGENT_ID: agent-claude-code
+      AGENT_KIND: ClaudeCode
+      WORKSPACE_DIR: /workspace
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces/claude-code:/workspace
+
+  sandbox-codex:
+    <<: *sandbox-common
+    build:
+      context: ./docker/sandbox
+      dockerfile: Dockerfile
+    image: ${SANDBOX_IMAGE:-agent-sandbox:latest}
+    container_name: sandbox-codex
+    environment:
+      AGENT_ID: agent-codex
+      AGENT_KIND: Codex
+      WORKSPACE_DIR: /workspace
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces/codex:/workspace
+
+  sandbox-pi:
+    <<: *sandbox-common
+    build:
+      context: ./docker/sandbox
+      dockerfile: Dockerfile
+    image: ${SANDBOX_IMAGE:-agent-sandbox:latest}
+    container_name: sandbox-pi
+    environment:
+      AGENT_ID: agent-pi
+      AGENT_KIND: Pi
+      WORKSPACE_DIR: /workspace
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces/pi:/workspace
+
+  sandbox-opencode:
+    <<: *sandbox-common
+    build:
+      context: ./docker/sandbox
+      dockerfile: Dockerfile
+    image: ${SANDBOX_IMAGE:-agent-sandbox:latest}
+    container_name: sandbox-opencode
+    environment:
+      AGENT_ID: agent-opencode
+      AGENT_KIND: OpenCode
+      WORKSPACE_DIR: /workspace
+    volumes:
+      - ${AGENT_INFRA_ROOT:-/opt/agent-infra}/workspaces/opencode:/workspace
+
+networks:
+  sandbox-net:
+    name: agent-sandbox-net
+    driver: bridge

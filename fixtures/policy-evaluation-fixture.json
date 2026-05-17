@@ -1,0 +1,91 @@
+{
+  "acceptance": {
+    "reviewerAgentId": "agent-codex",
+    "artifactRefs": [
+      {
+        "kind": "file",
+        "uri": "src/control-plane/orchestrator/orchestrator.ts",
+        "description": "Primary lifecycle implementation"
+      }
+    ],
+    "criteria": [
+      {
+        "name": "control-plane-wiring",
+        "passed": true,
+        "weight": 0.6,
+        "score": 100,
+        "evidenceRefs": [
+          "evidence-accept-control"
+        ],
+        "notes": "Control-plane wiring is present."
+      },
+      {
+        "name": "adapter-live-path",
+        "passed": true,
+        "weight": 0.4,
+        "score": 100,
+        "evidenceRefs": [
+          "evidence-accept-adapter"
+        ],
+        "notes": "Live adapter path is available."
+      }
+    ],
+    "findings": [],
+    "recommendation": "Accept the task and proceed with the merge policy.",
+    "evidenceRefs": [
+      "evidence-accept-control",
+      "evidence-accept-adapter"
+    ],
+    "notes": "Acceptance path fixture: all gate checks are green.",
+    "benchmarkName": "lifecycle-acceptance"
+  },
+  "rejection": {
+    "reviewerAgentId": "agent-codex",
+    "artifactRefs": [
+      {
+        "kind": "file",
+        "uri": "src/adapters/base-agent-adapter.ts",
+        "description": "Rejected path artifact"
+      }
+    ],
+    "criteria": [
+      {
+        "name": "missing-behavior",
+        "passed": false,
+        "weight": 0.7,
+        "score": 20,
+        "evidenceRefs": [
+          "evidence-reject-missing"
+        ],
+        "notes": "The implementation still behaves like a placeholder."
+      },
+      {
+        "name": "policy-regression",
+        "passed": false,
+        "weight": 0.3,
+        "score": 40,
+        "evidenceRefs": [
+          "evidence-reject-policy"
+        ],
+        "notes": "Lifecycle checks are incomplete."
+      }
+    ],
+    "findings": [
+      {
+        "severity": "High",
+        "summary": "Placeholder behavior remains in place.",
+        "evidenceRefs": [
+          "evidence-reject-missing"
+        ],
+        "recommendation": "Replace placeholder behavior before resubmitting."
+      }
+    ],
+    "recommendation": "Reject the submission or re-scope the task before retrying.",
+    "evidenceRefs": [
+      "evidence-reject-missing",
+      "evidence-reject-policy"
+    ],
+    "notes": "Rejection path fixture: the task should not pass review.",
+    "benchmarkName": "lifecycle-rejection"
+  }
+}

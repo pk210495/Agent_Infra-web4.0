@@ -1,0 +1,177 @@
+{
+  "graphId": "task-graph-agent-infra-foundation",
+  "missionId": "mission-agent-infra-foundation",
+  "createdAt": "2026-05-09T00:00:00.000Z",
+  "updatedAt": "2026-05-09T00:00:00.000Z",
+  "tasks": [
+    {
+      "taskId": "task-contracts-schemas",
+      "missionId": "mission-agent-infra-foundation",
+      "title": "Define canonical contracts and schemas",
+      "goal": "Create shared JSON Schemas and TypeScript domain types for mission, task, message, evaluation, and agent registry.",
+      "status": "Verified",
+      "priority": "P0",
+      "riskLevel": "Low",
+      "requestedAgentKind": "ClaudeCode",
+      "dependsOn": [],
+      "acceptanceCriteria": [
+        "Schema files exist and parse as valid JSON.",
+        "Shared TypeScript domain types mirror the schema vocabulary.",
+        "Lifecycle states are encoded explicitly."
+      ],
+      "contextPackVersion": "phase1-context-pack-v1",
+      "outputArtifacts": [
+        {
+          "kind": "directory",
+          "uri": "schemas/",
+          "description": "Canonical schema set for the system"
+        }
+      ],
+      "evidenceRefs": [
+        "event-contracts-001",
+        "event-contracts-002"
+      ],
+      "budget": {
+        "currency": "credits",
+        "allocatedCredits": 400,
+        "reservedCredits": 0,
+        "spentCredits": 380,
+        "remainingCredits": 20
+      },
+      "createdAt": "2026-05-09T00:00:00.000Z",
+      "updatedAt": "2026-05-09T00:00:00.000Z",
+      "notes": "Contracts-first task completed early so downstream services can rely on the shared vocabulary."
+    },
+    {
+      "taskId": "task-control-plane-mvp",
+      "missionId": "mission-agent-infra-foundation",
+      "title": "Implement the MVP control plane",
+      "goal": "Wire the orchestrator, policy engine, context router, evaluation service, and budget engine around the shared contracts.",
+      "status": "Scoped",
+      "priority": "P0",
+      "riskLevel": "High",
+      "requestedAgentKind": "Codex",
+      "dependsOn": [
+        "task-contracts-schemas"
+      ],
+      "acceptanceCriteria": [
+        "The orchestrator can create and update missions and tasks.",
+        "The policy engine enforces the explicit lifecycle ladder.",
+        "The context router can assemble a bounded context pack.",
+        "The budget engine can allocate and spend internal credits."
+      ],
+      "contextPackVersion": "phase1-context-pack-v1",
+      "outputArtifacts": [],
+      "evidenceRefs": [
+        "event-control-001"
+      ],
+      "budget": {
+        "currency": "credits",
+        "allocatedCredits": 500,
+        "reservedCredits": 0,
+        "spentCredits": 0,
+        "remainingCredits": 500
+      },
+      "createdAt": "2026-05-09T00:00:00.000Z",
+      "updatedAt": "2026-05-09T00:00:00.000Z",
+      "notes": "The control plane is the highest leverage service boundary after the contracts are in place."
+    },
+    {
+      "taskId": "task-adapters-stubs",
+      "missionId": "mission-agent-infra-foundation",
+      "title": "Add Hermes, Claude Code, and Codex adapter stubs",
+      "goal": "Create consistent adapter contracts and placeholder implementations for the first three priority agents.",
+      "status": "Assigned",
+      "priority": "P1",
+      "riskLevel": "Medium",
+      "requestedAgentKind": "ClaudeCode",
+      "assignedAgentId": "agent-claude-code",
+      "dependsOn": [
+        "task-contracts-schemas"
+      ],
+      "acceptanceCriteria": [
+        "A shared adapter interface exists for all six agents.",
+        "Hermes, Claude Code, and Codex have explicit stub classes.",
+        "The stub methods return structured placeholder outputs."
+      ],
+      "contextPackVersion": "phase1-context-pack-v1",
+      "outputArtifacts": [
+        {
+          "kind": "directory",
+          "uri": "src/adapters/",
+          "description": "Agent adapter scaffold"
+        }
+      ],
+      "evidenceRefs": [
+        "event-adapters-001"
+      ],
+      "budget": {
+        "currency": "credits",
+        "allocatedCredits": 300,
+        "reservedCredits": 0,
+        "spentCredits": 0,
+        "remainingCredits": 300
+      },
+      "createdAt": "2026-05-09T00:00:00.000Z",
+      "updatedAt": "2026-05-09T00:00:00.000Z",
+      "notes": "Adapter work should stay stubbed until the control plane is stable."
+    },
+    {
+      "taskId": "task-docs-fixtures",
+      "missionId": "mission-agent-infra-foundation",
+      "title": "Write durable docs and sample fixtures",
+      "goal": "Document the system organization and keep a sample mission/task graph aligned with the implementation.",
+      "status": "Drafted",
+      "priority": "P2",
+      "riskLevel": "Low",
+      "requestedAgentKind": "Hermes",
+      "dependsOn": [
+        "task-contracts-schemas",
+        "task-control-plane-mvp"
+      ],
+      "acceptanceCriteria": [
+        "ARCHITECTURE.md describes the current control-plane split.",
+        "AGENTS.md explains the agent role boundaries.",
+        "README.md explains what is implemented so far.",
+        "The sample mission and graph are internally consistent."
+      ],
+      "contextPackVersion": "phase1-context-pack-v1",
+      "outputArtifacts": [],
+      "evidenceRefs": [
+        "event-docs-001"
+      ],
+      "budget": {
+        "currency": "credits",
+        "allocatedCredits": 200,
+        "reservedCredits": 0,
+        "spentCredits": 0,
+        "remainingCredits": 200
+      },
+      "createdAt": "2026-05-09T00:00:00.000Z",
+      "updatedAt": "2026-05-09T00:00:00.000Z",
+      "notes": "Docs should mirror the repository state, not the aspirational plan."
+    }
+  ],
+  "edges": [
+    {
+      "fromTaskId": "task-contracts-schemas",
+      "toTaskId": "task-control-plane-mvp",
+      "relation": "depends-on"
+    },
+    {
+      "fromTaskId": "task-contracts-schemas",
+      "toTaskId": "task-adapters-stubs",
+      "relation": "depends-on"
+    },
+    {
+      "fromTaskId": "task-contracts-schemas",
+      "toTaskId": "task-docs-fixtures",
+      "relation": "depends-on"
+    },
+    {
+      "fromTaskId": "task-control-plane-mvp",
+      "toTaskId": "task-docs-fixtures",
+      "relation": "depends-on"
+    }
+  ]
+}
